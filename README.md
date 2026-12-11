@@ -178,6 +178,11 @@ Vsi trije so prva slika razdelka 01 (korak 1 »Sedete v avto«). Tablica je prek
 `LJ 01 LPT`; vidno je ime Bluetooth naprave avta `My Skoda 8924`. `13`, `14b` in `31` so
 odstranjeni (SL ohrani `14-ocr-stevca`).
 
+### Siri (`87-*` … `89-*`, 11. 12. 2026)
+
+Vir: posnetki iz klepeta (iPhone, LPT 4.53), WebP 760 px. Nastavitve → Siri z novima ukazoma »Check kilometers« in
+»Reset kilometers«: `87` EN, `88` SL, `89` DE — nadomeščajo `39`, `41` in `40` (stari ukazi, odstranjeni). Brez imen in tablic.
+
 **Zavrnjeni posnetki** — vsebujejo prava imena podjetij in zaseben naslov, ki
 niso bili prečiščeni; če jih kdaj dodajamo, jih je treba najprej prepisati po
 tabeli zgoraj:
