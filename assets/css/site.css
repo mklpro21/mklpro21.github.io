@@ -399,6 +399,22 @@ h3 {
   line-height: 1;
 }
 
+/* ---------------------------------------------------------------- filmi ---
+   Promo filma 9:16; preload="none", zato se do klika prenese le poster. */
+
+.films { display: grid; grid-template-columns: repeat(2, minmax(0, 300px)); gap: 56px; justify-content: center; }
+.film { margin: 0; }
+.film video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  border-radius: 28px;
+  background: var(--bg-2);
+  box-shadow: 0 50px 90px -40px rgba(0, 0, 0, 0.95);
+}
+@media (max-width: 560px) { .films { grid-template-columns: minmax(0, 300px); gap: 48px; } }
+
 /* ---------------------------------------------------------------- noga --- */
 
 .footer { padding: 56px 0 64px; border-top: 1px solid var(--line); }
