@@ -20,6 +20,7 @@ podpora/              podpora + pogosta vprašanja (EN, SL, DE na eni strani)
 zasebnost/            pravilnik o zasebnosti (EN, SL, DE na eni strani)
 404.html              stran za neobstoječe naslove (GitHub Pages jo streže sam)
 <ključ>.txt           ključ IndexNow (32 hex znakov) — glej »Indeksiranje«
+google<oznaka>.html   potrditev lastništva v Google Search Console — NE briši, sicer lastnost izgubi potrditev
 llms.txt              povzetek strani za jezikovne modele (llmstxt.org), angleško — posodobi ob spremembi dejstev
 assets/css/site.css   celotno oblikovanje, ena datoteka
 assets/fonts/         Jura in Geist Mono (SIL OFL) — gostujeta lokalno
