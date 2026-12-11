@@ -1,0 +1,35 @@
+# Lazy Pro Trip
+
+> Lazy Pro Trip is a business mileage log for iPhone and Android, made in Slovenia by MKLpro21. The driver confirms the start and the end of a trip; the app records the distance, the route on the map, and the stops with their times, and exports a mileage report as CSV or PDF. LPT Pic Edit is its companion app for vehicle photos.
+
+Key facts:
+
+- Status: closed beta. iPhone testers join through TestFlight, Android testers through Google Play. Invitations are requested by email at team@mklpro21.com.
+- Trips never start by themselves. When the phone connects to the car over Bluetooth or CarPlay, the app asks whether a trip is beginning; it also works without a car connection.
+- Distance is measured by satellite positioning and can be calibrated against the odometer of each vehicle.
+- Stops are detected automatically; the driver marks each one as business or private.
+- Trip status is shown in a home-screen widget, in CarPlay (Live Activity) and in Android Auto. On iPhone, the widget and the Live Activity require iOS 26.2 or newer.
+- Siri commands are available on iPhone, in English. Voice commands on Android are not available yet.
+- App languages: English, Slovenian, German, Spanish, Croatian, Serbian and Russian.
+- The report layout supports Slovenian mileage reporting (FURS).
+- No account is needed. Data is stored on the device; cloud backup is optional. There are no ads and no third-party analytics. The privacy policy lists exactly what leaves the phone.
+
+The English pages are the primary version. The support and privacy pages contain English, Slovenian (#sl) and German (#de) on one page.
+
+## Lazy Pro Trip
+
+- [Lazy Pro Trip](https://mklpro21.com/): what the app does, recent changes, voice commands, export and how to join the beta
+- [Support and FAQ](https://mklpro21.com/podpora/): starting trips, odometer differences, background tracking, reports, Siri commands, deleting data
+- [Privacy policy](https://mklpro21.com/zasebnost/): what data exists, where it is processed, retention and account deletion
+
+## LPT Pic Edit
+
+- [LPT Pic Edit](https://mklpro21.com/pic-edit/): cuts a car out of its photo on the device, adds a glow and exports it at 1560 × 720 for Lazy Pro Trip
+- [LPT Pic Edit privacy policy](https://mklpro21.com/pic-edit/zasebnost/): photos are edited on the phone and are not uploaded by the app
+
+## Optional
+
+- [Lazy Pro Trip in Slovenian](https://mklpro21.com/sl/): slovenska stran
+- [Lazy Pro Trip in German](https://mklpro21.com/de/): deutsche Seite
+- [LPT Pic Edit in Slovenian](https://mklpro21.com/sl/pic-edit/): slovenska stran
+- [LPT Pic Edit in German](https://mklpro21.com/de/pic-edit/): deutsche Seite
