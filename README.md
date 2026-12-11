@@ -53,7 +53,7 @@ angleškem vrhu.
 Če se zaznamek spremeni, popravi vpis v Play Console.
 
 ⚠️ Ob spremembi pravilnika o zasebnosti je treba popraviti **vse tri** različice
-in datum v vseh treh. Trenutno vse tri navajajo **27. september 2026** (RevenueCat,
+in datum v vseh treh. Trenutno vse tri navajajo **22. november 2026** (RevenueCat,
 prijava z e-pošto/Googlom/Applom, oblak brez sledi v osnovnem paketu, števec uporabe,
 anonimno mesečno štetje, izbris računa, hramba dnevnikov največ 12 mesecev).
 

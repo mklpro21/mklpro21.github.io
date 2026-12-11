@@ -261,9 +261,13 @@
       </div>
     </div>
     <div class="note" style="margin-top:64px">
-      <span class="tag">New · versions 4.43 to 4.47</span>
+      <span class="tag">New · versions 4.43 to 4.53</span>
       <h3>What changed recently</h3>
       <ul class="ticks" style="margin-top:22px">
+        <li><strong>Stop times follow the car.</strong> Without CarPlay or Bluetooth, arrival is when you park and departure is when you drive off — not when you walk into or out of a building.</li>
+        <li><strong>One visit, one stop.</strong> Moving the car at the same client, or a short pause in location updates, no longer splits a stop in two.</li>
+        <li><strong>The export shows recorded kilometres.</strong> The odometer on arrival, the distance driven and the per-client totals come from the recorded route. Where there is no recording, the report shows “-”.</li>
+        <li><strong>Each trip keeps its own car’s calibration,</strong> even if another car connects during the trip.</li>
         <li><strong>Kilometres across GPS gaps.</strong> If the phone switches satellite positioning off during a long stop and the signal only returns after you have driven off, the app now adds the road distance across the gap when the trip ends — not the shorter straight line. <a href="/zasebnost/">What is sent</a></li>
         <li><strong>A long stop no longer ends the trip.</strong> In a car without a Bluetooth connection the trip stays open through a long stop — for at least 6 hours and until the Auto-End Time (midnight by default) — so the drive back is part of the same trip.</li>
         <li><strong>Keeps recording when Android closes the app.</strong> If Android shuts the app down in the background during a stop, tracking carries on without you having to open it again.</li>
@@ -342,11 +346,18 @@
           access set to “Always”, and the odometer can be corrected only while no trip is
           running. Settings → Siri shows every phrase.
         </p>
+        <p style="margin-top:14px">
+          “Check kilometers” and “Reset kilometers” work from version 4.53; earlier versions
+          use “Odometer check in Lazy Pro Trip” and “Calibrate Lazy Pro Trip”.
+        </p>
       </div>
-      <div class="device">
-        <div class="device-screen">
-          <img src="/assets/img/shots/39-siri-en.jpg" alt="Lazy Pro Trip settings listing the Siri commands in English" width="760" height="1645" loading="lazy">
+      <div>
+        <div class="device">
+          <div class="device-screen">
+            <img src="/assets/img/shots/39-siri-en.jpg" alt="Lazy Pro Trip settings listing the Siri commands in English" width="760" height="1645" loading="lazy">
+          </div>
         </div>
+        <p class="caption">Settings → Siri, versions up to 4.52</p>
       </div>
     </div>
 
