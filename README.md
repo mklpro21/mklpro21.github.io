@@ -248,8 +248,7 @@ nobena povezava.
   curl -X POST https://api.indexnow.org/indexnow -H "Content-Type: application/json; charset=utf-8" -d '{"host":"mklpro21.com","key":"<ključ>","keyLocation":"https://mklpro21.com/<ključ>.txt","urlList":["https://mklpro21.com/"]}'
   ```
 
-- **Google** IndexNow ne podpira; potrebna je **Google Search Console** z
-  lastnikovo prijavo: dodaj lastnost *Domena* `mklpro21.com`, potrdi jo z zapisom
-  TXT pri Squarespaceu (MX zapisov se ne dotikaj), nato *Sitemaps* →
-  `https://mklpro21.com/sitemap.xml` in *Pregled URL-ja* → *Zahtevaj indeksiranje*
-  za `/`, `/sl/` in `/de/`.
+- **Google** IndexNow ne podpira; od 12. 12. 2026 je urejena **Google Search Console**: lastnost
+  `https://mklpro21.com/` (predpona URL-ja), potrjena z datoteko `google<oznaka>.html` v korenu, oddan
+  `https://mklpro21.com/sitemap.xml`. Google ga odslej bere sam; po večji spremembi posodobi `lastmod`, po potrebi pa v
+  *Pregled URL-ja* klikni *Zahtevaj indeksiranje*.
