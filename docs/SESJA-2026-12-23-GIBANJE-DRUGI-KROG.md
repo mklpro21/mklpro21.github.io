@@ -1,6 +1,6 @@
 # Seja 23. 12. 2026 (oblak) — gibanje, drugi krog
 
-**Osnutek** na veji `claude/adoring-euler-jko22d`; na živi strani še ni.
+**Objavljeno** 23. 12. 2026 s PR 2 v `main`.
 
 ## Kaj je narejeno (EN, SL, DE)
 
