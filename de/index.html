@@ -22,6 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#080b10">
 <link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/site.js" defer></script>
 </head>
 <body>
 
@@ -29,10 +30,13 @@
   <div class="wrap nav-inner">
     <a class="nav-logo" href="/de/"><img src="/assets/img/logo.png" alt="Lazy Pro Trip" width="1120" height="295"></a>
     <nav class="nav-links">
-      <a class="hide-sm" href="#ablauf">Ablauf</a>
-      <a class="hide-sm" href="#funktionen">Funktionen</a>
-      <a class="hide-sm" href="/de/pic-edit/">Pic Edit</a>
-      <a class="hide-sm" href="/podpora/#de">Support</a>
+      <button class="menu-btn" type="button" aria-label="Menü" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+      <div class="menu" id="menu">
+        <a href="#ablauf">Ablauf</a>
+        <a href="#funktionen">Funktionen</a>
+        <a href="/de/pic-edit/">Pic Edit</a>
+        <a href="/podpora/#de">Support</a>
+      </div>
       <span class="lang"><a href="/">EN</a>/<a href="/sl/">SL</a>/<a class="on" href="/de/">DE</a></span>
       <a class="btn btn-sm" href="#beta">Beta</a>
     </nav>
@@ -212,7 +216,7 @@
           <li>Wie lange ein Halt dauern muss, bestimmen Sie selbst — der Ampelfilter übergeht kurze Halte</li>
         </ul>
       </div>
-      <div class="device">
+      <div class="device" data-zoom="3.8 29.2 92.4 15.3">
         <div class="device-screen">
           <img src="/assets/img/shots/34-de-zaznava-postankov.webp" alt="Einstellungen der Fahrterkennung mit Stoppdauer, Mindestdistanz und Ampelfilter" width="760" height="1645" loading="lazy">
         </div>
@@ -236,7 +240,7 @@
       </div>
       <div class="two-up">
         <div>
-          <div class="device">
+          <div class="device" data-zoom="2.4 78.8 95.2 10.1">
             <div class="device-screen">
               <img src="/assets/img/shots/35-de-vozilo.webp" alt="Fahrzeug bearbeiten mit Foto, Fahrzeugart und der GPS-Kilometerstand-Korrektur" width="760" height="1645" loading="lazy">
             </div>
@@ -269,7 +273,7 @@
           <li>Eine Historie, die Sie durchsehen und korrigieren können</li>
         </ul>
       </div>
-      <div class="device">
+      <div class="device" data-zoom="4.2 52.2 91.6 14.6">
         <div class="device-screen">
           <img src="/assets/img/shots/36-de-statistika.webp" alt="Statistik mit Fahrten, Kilometern und der Aufteilung der Stopps in geschäftlich und privat" width="760" height="1645" loading="lazy">
         </div>
@@ -282,13 +286,18 @@
         <li><strong>Stoppzeiten folgen dem Auto.</strong> Ohne CarPlay oder Bluetooth gilt: Ankunft beim Parken, Abfahrt beim Losfahren — nicht beim Betreten oder Verlassen eines Gebäudes.</li>
         <li><strong>Ein Besuch, ein Stopp.</strong> Das Umparken beim selben Kunden oder eine kurze Standortpause teilt einen Stopp nicht mehr in zwei.</li>
         <li><strong>Der Export zeigt aufgezeichnete Kilometer.</strong> Kilometerstand bei Ankunft, gefahrene Strecke und Summen je Kunde stammen aus der aufgezeichneten Route. Ohne Aufzeichnung zeigt der Bericht „-“.</li>
-        <li><strong>Jede Fahrt behält die Kalibrierung ihres Autos,</strong> auch wenn sich unterwegs ein anderes Auto verbindet.</li>
-        <li><strong>Kilometer über GPS-Lücken.</strong> Schaltet das Telefon während eines langen Stopps die Satellitenortung ab und kommt das Signal erst nach dem Losfahren zurück, rechnet die App am Ende der Fahrt jetzt die Straßenentfernung über die Lücke an — nicht die kürzere gerade Linie. <a href="/zasebnost/#de">Was gesendet wird</a></li>
-        <li><strong>Ein langer Stopp beendet die Fahrt nicht mehr.</strong> In einem Auto ohne Bluetooth-Verbindung bleibt die Fahrt während eines langen Stopps offen — mindestens 6 Stunden und bis zur automatischen Endzeit (standardmäßig Mitternacht) —, sodass die Rückfahrt zur selben Fahrt gehört.</li>
-        <li><strong>Zeichnet weiter auf, wenn Android die App schließt.</strong> Beendet Android die App während eines Stopps im Hintergrund, läuft die Aufzeichnung weiter, ohne dass Sie die App erneut öffnen müssen.</li>
-        <li><strong>Sauberere Starts und Stopps.</strong> GPS-Abweichungen in den ersten Minuten einer Fahrt und rund um Stopps werden genauer herausgefiltert. Neue Fahrzeuge starten ohne Streckenkorrektur, bis Sie sie am Kilometerzähler kalibrieren.</li>
-        <li><strong>Android Auto und Widget, neu gestaltet.</strong> Android Auto zeigt Kennzeichen und Fahrzeugname groß, darunter den Kilometerstand; das Widget auf dem Startbildschirm hat den Gesamtkilometerstand in einer eigenen Zeile, die Taste in der Mitte und darunter Stopps und Bluetooth.</li>
       </ul>
+      <details class="more">
+        <summary>6 weitere Neuerungen</summary>
+        <ul class="ticks">
+          <li><strong>Jede Fahrt behält die Kalibrierung ihres Autos,</strong> auch wenn sich unterwegs ein anderes Auto verbindet.</li>
+          <li><strong>Kilometer über GPS-Lücken.</strong> Schaltet das Telefon während eines langen Stopps die Satellitenortung ab und kommt das Signal erst nach dem Losfahren zurück, rechnet die App am Ende der Fahrt jetzt die Straßenentfernung über die Lücke an — nicht die kürzere gerade Linie. <a href="/zasebnost/#de">Was gesendet wird</a></li>
+          <li><strong>Ein langer Stopp beendet die Fahrt nicht mehr.</strong> In einem Auto ohne Bluetooth-Verbindung bleibt die Fahrt während eines langen Stopps offen — mindestens 6 Stunden und bis zur automatischen Endzeit (standardmäßig Mitternacht) —, sodass die Rückfahrt zur selben Fahrt gehört.</li>
+          <li><strong>Zeichnet weiter auf, wenn Android die App schließt.</strong> Beendet Android die App während eines Stopps im Hintergrund, läuft die Aufzeichnung weiter, ohne dass Sie die App erneut öffnen müssen.</li>
+          <li><strong>Sauberere Starts und Stopps.</strong> GPS-Abweichungen in den ersten Minuten einer Fahrt und rund um Stopps werden genauer herausgefiltert. Neue Fahrzeuge starten ohne Streckenkorrektur, bis Sie sie am Kilometerzähler kalibrieren.</li>
+          <li><strong>Android Auto und Widget, neu gestaltet.</strong> Android Auto zeigt Kennzeichen und Fahrzeugname groß, darunter den Kilometerstand; das Widget auf dem Startbildschirm hat den Gesamtkilometerstand in einer eigenen Zeile, die Taste in der Mitte und darunter Stopps und Bluetooth.</li>
+        </ul>
+      </details>
     </div>
   </div>
 </section>
@@ -397,7 +406,7 @@
       <p>Also geht sie in der erwarteten Form hinaus — nach einem Zeitplan, den Sie einmal festlegen.</p>
     </div>
 
-    <div class="feature" style="padding-top:0">
+    <div class="feature">
       <div class="ftext">
         <ul class="ticks" style="margin-top:0">
           <li><strong>CSV und PDF</strong>, geschäftlich und privat getrennt, nach Fahrzeug gruppiert</li>
@@ -421,7 +430,7 @@
           <p class="caption">Was mitgeht</p>
         </div>
         <div>
-          <div class="device">
+          <div class="device" data-zoom="3 32.4 94 7.6">
             <div class="device-screen">
               <img src="/assets/img/shots/38-de-samodejni-izvoz.webp" alt="Automatischer Export mit Zeitplan, Uhrzeit und dem Datum des nächsten Versands" width="760" height="1645" loading="lazy">
             </div>
@@ -431,7 +440,7 @@
       </div>
     </div>
 
-    <div style="margin-top:24px">
+    <div class="report" style="margin-top:24px">
       <span class="tag">Musterbericht — erste Seite</span>
       <div class="wide">
         <img src="/assets/img/shots/28-vzorec-porocila.webp" alt="Erste Seite eines exportierten Berichts mit Firmenangaben, Fahrzeug und Fahrtenübersicht" width="760" height="984" loading="lazy">
@@ -452,7 +461,7 @@
       <p>Zwei Einstellungen, die Sie einmal wählen und danach vergessen können.</p>
     </div>
 
-    <div class="feature" style="padding-top:0">
+    <div class="feature">
       <div class="ftext">
         <h3>Sieben Sprachen</h3>
         <p>
