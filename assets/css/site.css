@@ -335,8 +335,33 @@ h3 {
   background: var(--bg-2);
 }
 .wide img { width: 100%; height: auto; }
-/* vzorec poročila je širok 760 px; širši prikaz bi ga raztegnil in zmehčal */
-.report { max-width: 760px; }
+/* vzorec poročila: na strani pomanjšan, na klik v polni širini datoteke (760 px) */
+.report {
+  display: grid;
+  grid-template-columns: minmax(0, 460px) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  gap: 14px 44px;
+  margin-top: 24px;
+}
+.report .wide { grid-row: 1 / 3; }
+.report .tag { grid-column: 2; margin: 0; }
+.report .caption { grid-column: 2; align-self: end; margin: 0; }
+.report-open { position: relative; display: block; cursor: zoom-in; }
+.report-open::after {
+  content: "";
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background:
+    linear-gradient(#05121f, #05121f) center / 15px 1px no-repeat,
+    linear-gradient(#05121f, #05121f) center / 1px 15px no-repeat,
+    var(--blue);
+  transition: transform 0.25s ease;
+}
+.report-open:hover::after { transform: scale(1.12); }
 
 /* ---------------------------------------------------------------- mreže --- */
 
@@ -347,6 +372,9 @@ h3 {
 
 .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
 .trio .device { max-width: 262px; }
+.walk .trio { margin-top: 72px; }
+/* jeziki in ozadja: brez skripta stojijo tri ozadja v vrsti pod njimi */
+.looks .themes { grid-column: 1 / -1; }
 
 /* dve napravi drug ob drugem */
 .two-up { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
@@ -539,8 +567,30 @@ h3 {
     scroll-padding-inline: var(--gutter);
     scrollbar-width: none;
   }
-  .trio::-webkit-scrollbar { display: none; }
+  .trio::-webkit-scrollbar, .walk::-webkit-scrollbar { display: none; }
   .trio > div { flex: 0 0 min(262px, 70vw); scroll-snap-align: center; }
+
+  /* koraki: vsak telefon dobi svoje besedilo, vse skupaj drsi s prstom */
+  .walk {
+    display: grid;
+    grid-template-columns: repeat(3, min(290px, 76vw));
+    column-gap: 22px;
+    margin-inline: calc(-1 * var(--gutter));
+    padding: 0 var(--gutter);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+  .walk .steps, .walk .trio { display: contents; }
+  .walk .trio > div { grid-row: 1; }
+  .walk .step { grid-row: 2; padding: 34px 4px 10px; }
+  .walk .step:nth-child(1), .walk .trio > :nth-child(1) { grid-column: 1; }
+  .walk .step:nth-child(2), .walk .trio > :nth-child(2) { grid-column: 2; }
+  .walk .step:nth-child(3), .walk .trio > :nth-child(3) { grid-column: 3; }
+
+  .report { grid-template-columns: minmax(0, 1fr); }
+  .report .wide, .report .tag, .report .caption { grid-area: auto; }
   .crossapp { grid-template-columns: 1fr; justify-items: center; text-align: center; }
   /* na ozkem zaslonu je pot vezana na telefon (od spodaj), ne na dolžino besedila nad njim */
   .hero { --trace: min(135vw, 560px); }
@@ -682,6 +732,181 @@ h3 {
   transition: transform var(--t) cubic-bezier(0.16, 0.7, 0.15, 1);
 }
 .odo-digit > span > i { display: block; height: 1em; font-style: normal; }
+
+/* trije koraki: telefon stoji, zaslon se menja; med koraki teče ista črta kot v uvodu */
+@media (min-width: 941px) and (min-height: 640px) {
+  .walk.live { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; margin-top: -40px; }
+  .walk.live .steps { display: block; padding: 28vh 0 24vh; background: none; }
+  .walk.live .step {
+    position: relative;
+    min-height: 50vh;
+    padding: 0 0 0 58px;
+    background: none;
+  }
+  .walk.live .step:last-child { min-height: 0; }
+  .walk.live .step > * { opacity: 0.45; transition: opacity 0.5s ease; }
+  .walk.live .step.now > * { opacity: 1; }
+  .walk.live .step p { max-width: 25em; font-size: 17.5px; }
+  .walk.live .step h3 { font-size: 26px; font-weight: 300; }
+  .walk.live .step::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    top: 15px;
+    width: 13px;
+    height: 13px;
+    border: 1px solid var(--blue);
+    border-radius: 50%;
+    background: var(--bg);
+    transition: background 0.4s ease;
+  }
+  .walk.live .step.past::before { background: var(--blue); }
+  .walk.live .step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 28px;
+    bottom: -15px;
+    width: 1px;
+    background: linear-gradient(var(--blue), var(--blue)) top / 1px calc(var(--s, 0) * 100%) no-repeat, var(--line-2);
+  }
+  .walk.live .trio {
+    position: sticky;
+    top: 72px;
+    display: grid;
+    grid-template-columns: 1fr;
+    align-content: center;
+    height: calc(100vh - 72px);
+    margin: 0;
+  }
+  .walk.live .trio > div { grid-area: 1 / 1; }
+  .walk.live .trio .device { width: min(300px, calc((100vh - 190px) * 0.462)); max-width: none; }
+  /* vsak naslednji zaslon se dvigne čez prejšnjega; okvir je isti, zato se menja le slika */
+  .walk.live .trio > div:not(:first-child) .device {
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 0.8s cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+  .walk.live .trio > div.past .device { clip-path: inset(0); }
+  .walk.live .trio .caption { opacity: 0; transition: opacity 0.4s ease; }
+  .walk.live .trio > div.now .caption { opacity: 1; }
+}
+
+/* ozadja: en telefon, novo ozadje se razlije iz gumba za začetek poti */
+.themes.live {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 262px;
+  justify-content: center;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+}
+.themes.live > div:not(.picks) { grid-area: 1 / 1; width: 262px; }
+.themes.live .caption { display: none; }
+.picks { grid-area: 2 / 1; z-index: 9; display: flex; justify-content: center; gap: 6px; }
+.picks button {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-bottom: 1px solid var(--line-2);
+  background: none;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dim);
+  cursor: pointer;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+.picks button:hover { color: var(--text); }
+.picks button[aria-pressed="true"] { color: var(--blue-pale); border-color: var(--blue); }
+@media (min-width: 941px) {
+  .looks:has(.themes.live) { grid-template-columns: minmax(0, 1fr) 262px 262px; gap: 56px; }
+  .looks .themes.live { grid-column: auto; }
+  /* zunaj toka, da telefon ostane v višini sosednjega */
+  .looks .themes.live .picks { position: absolute; top: calc(100% + 20px); left: 0; right: 0; }
+}
+
+/* Pred / Po: obe fotografiji sta poravnani, --cut je meja med njima */
+.compare.live { grid-template-columns: auto 1fr; gap: 16px 24px; align-self: center; }
+.compare.live > div:not(.slider) { display: contents; }
+.compare.live .wide, .compare.live .slider { grid-area: 1 / 1 / 2 / 3; }
+.compare.live > div + div .wide { clip-path: inset(0 0 0 var(--cut)); }
+.compare.live .caption { grid-row: 2; margin: 0; }
+.compare.live > div + div .caption { text-align: right; }
+.slider { position: relative; z-index: 2; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.slider i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--cut);
+  width: 2px;
+  margin-left: -1px;
+  background: var(--blue);
+}
+.slider i::after {
+  content: "‹ ›";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-content: center;
+  width: 46px;
+  height: 46px;
+  margin: -23px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #05121f;
+  font: 500 21px/1 var(--display);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+}
+.slider input:focus-visible + i::after { outline: 2px solid var(--text); outline-offset: 3px; }
+
+/* poročilo čez cel zaslon */
+.sheet {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgba(5, 8, 12, 0.94);
+  overflow: auto;
+  overscroll-behavior: contain;
+  cursor: zoom-out;
+}
+.sheet::backdrop { background: none; }
+.sheet img { width: 760px; max-width: none; height: auto; margin: 40px auto; }
+.sheet button {
+  position: fixed;
+  z-index: 1;
+  top: 16px;
+  right: 16px;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--blue);
+  cursor: pointer;
+}
+.sheet button::before, .sheet button::after {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 23px;
+  width: 18px;
+  height: 1.5px;
+  background: #05121f;
+  transform: rotate(45deg);
+}
+.sheet button::after { transform: rotate(-45deg); }
+@media (max-width: 800px) {
+  .sheet img { margin: 80px 0 40px; }
+}
 
 @media print {
   [data-r] { opacity: 1; transform: none; }

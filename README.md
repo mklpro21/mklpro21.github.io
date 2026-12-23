@@ -148,6 +148,7 @@ v avtu so fotografije). Pretvorjeni s `cwebp -q 80` (`brew install webp`; `sips`
 | `71` EN, `72` SL, `73` DE | `IMG_0404`, `0417`, `0409` | Android Auto med potjo |
 | `74` EN | `IMG_0426` | seznam vozil (`LJ 01 LPT`, `LJ 02 LPT`) |
 | `76`, `77` | `IMG_0471`, `0473` (mapa `LPT pic screen shot`) | Pic Edit na iPhonu, izrez platna: pred (ozadje, zabrisana tablica) / po (izrezan, vijoličen žarek kot v `78`, prekrivna tablica `LJ 02 LPT`; posnetek iz klepeta 11. 10.) — v razdelku 01 vseh treh `pic-edit/` |
+| `90`, `91` | iz `76`, `77` | poravnan par za drsnik Pred / Po, 1068 × 558 px (23. 12. 2026) — nadomešča `76`, `77`, glej »Gibanje« |
 | `78` | posnetek iz klepeta 11. 10. (iPhone, EN) | isti Ford v Lazy Pro Trip: nadzorna plošča z modrim žarkom, `LJ 02 LPT` — ob paru Pred / Po |
 
 Tablica na fotografiji avta je v aplikaciji že zakrita (vidi se le `LJ`). **Zavrnjen:**
@@ -221,12 +222,25 @@ nastavitvi »manj gibanja« je stran cela in mirna. Podpora in zasebnost uporabl
 | besedilo z ene strani, posnetek z druge, alineje zaporedoma | samodejno za `.feature`, `.steps`, `.trio`, `.split`, `.note` … |
 | zoom: izrez posnetka zraste iz telefona | `data-zoom="x y širina višina"` na `.device`, v **odstotkih posnetka** |
 | števec se zavrti do vrednosti | `.odo` |
+| trije koraki: telefon stoji, zaslon se menja (od 941 px naprej); na telefonu se slika in besedilo koraka premikata skupaj s prstom | `.walk` |
+| ozadja: en telefon, novo ozadje se razlije iz gumba; gumbi pod telefonom | `.themes` |
+| drsnik Pred / Po (Pic Edit), tudi s tipkama ← → | `.compare` |
+| poročilo se na klik odpre čez cel zaslon | `.report-open` |
 
 ⚠️ **Ob zamenjavi posnetka z `data-zoom` preveri tudi izrez** — številke veljajo za točno
 tisto sliko. Če se posnetek zamenja in izreza ni več smiselnega, atribut odstrani.
 
-Vzorec poročila (`28-vzorec-porocila.webp`) je širok 760 px, zato je prikaz omejen na 760 px
-(`.report`). Ko bo na voljo izvoz v širini vsaj 1500 px, se omejitev lahko sprosti.
+Vzorec poročila (`28-vzorec-porocila.webp`) je širok 760 px: na strani je pomanjšan na 460 px,
+na klik se odpre v polni širini datoteke (`.sheet img`). Ko bo na voljo izvoz v širini vsaj
+1500 px, zamenjaj datoteko in povečaj to širino.
+
+V `.walk` morata biti **trije koraki in trije posnetki v istem vrstnem redu**: posnetek se
+prikaže ob svojem koraku. V `.themes` morajo biti posnetki istega zaslona v različnih ozadjih.
+
+**Drsnik Pred / Po:** fotografiji morata biti poravnani do piksla in enako veliki. `90` je
+izvirna fotografija (`76`), obrnjena za 4° in pomanjšana tako, da se avto ujema s posnetkom
+»po« (`77` → `91`); ozka klina ozadja ob robu (do 20 px) je zapolnjena z zrcaljenjem iste
+fotografije. Avto ni spremenjen, tablica je zakrita kot prej.
 
 ## Objava na GitHub Pages
 

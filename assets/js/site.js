@@ -86,7 +86,151 @@
     else once(loupe, 28, () => device.classList.add("zoomed"));
   });
 
+  /* ---------------------------------------------------------------- ozadja ---
+     En telefon, tri ozadja. Ob prihodu se enkrat zvrstijo, naprej izbira obiskovalec. */
+
+  $$(".themes").forEach((box) => {
+    const looks = [...box.children];
+    const picks = document.createElement("div");
+    picks.className = "picks";
+    let top = looks.length;
+    let shown = 0;
+    let timers = [];
+    const show = (i) => {
+      if (i === shown) return;
+      shown = i;
+      top += 1;
+      looks[i].style.zIndex = top;
+      if (!calm && looks[i].animate) {
+        looks[i].animate(
+          [{ clipPath: "circle(0% at 50% 62%)" }, { clipPath: "circle(95% at 50% 62%)" }],
+          { duration: 1100, easing: "cubic-bezier(0.3, 0.1, 0.2, 1)" },
+        );
+      }
+      buttons.forEach((b, n) => b.setAttribute("aria-pressed", String(n === i)));
+    };
+    const buttons = looks.map((look, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = $(".caption", look).textContent;
+      b.setAttribute("aria-pressed", String(i === 0));
+      b.addEventListener("click", () => { timers.forEach(clearTimeout); show(i); });
+      picks.append(b);
+      return b;
+    });
+    looks.forEach((look, i) => { look.style.zIndex = looks.length - i; });
+    box.append(picks);
+    box.classList.add("live");
+    if (!calm) once(box, 45, () => { timers = [1, 2, 0].map((i, n) => setTimeout(show, 1100 + n * 2100, i)); });
+  });
+
+  /* ---------------------------------------------------------------- pred / po --- */
+
+  $$(".compare").forEach((box) => {
+    const names = $$(".caption", box).map((c) => c.textContent.trim());
+    const slider = document.createElement("div");
+    slider.className = "slider";
+    slider.innerHTML = '<input class="vh" type="range" min="0" max="100"><i></i>';
+    const input = $("input", slider);
+    input.setAttribute("aria-label", names.join(" / "));
+    let moving = 0;
+    const set = (v) => {
+      const cut = Math.min(Math.max(v, 0), 100);
+      box.style.setProperty("--cut", `${cut}%`);
+      input.value = cut;
+    };
+    const follow = (e) => {
+      const r = slider.getBoundingClientRect();
+      set(((e.clientX - r.left) / r.width) * 100);
+    };
+    slider.addEventListener("pointerdown", (e) => {
+      cancelAnimationFrame(moving);
+      slider.setPointerCapture(e.pointerId);
+      follow(e);
+    });
+    slider.addEventListener("pointermove", (e) => { if (slider.hasPointerCapture(e.pointerId)) follow(e); });
+    input.addEventListener("input", () => { cancelAnimationFrame(moving); set(Number(input.value)); });
+    box.append(slider);
+    box.classList.add("live");
+    set(calm ? 50 : 96);
+    if (!calm) once(slider, 40, () => {
+      const from = performance.now() + 500;
+      const glide = (now) => {
+        const t = Math.min(Math.max((now - from) / 1900, 0), 1);
+        set(96 - 54 * (t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2));
+        if (t < 1) moving = requestAnimationFrame(glide);
+      };
+      moving = requestAnimationFrame(glide);
+    });
+  });
+
+  /* ---------------------------------------------------------------- poročilo ---
+     Povezava na sliko; s skriptom se odpre čez cel zaslon in zraste iz predogleda. */
+
+  $$(".report-open").forEach((link) => {
+    if (!window.HTMLDialogElement) return;
+    const small = $("img", link);
+    const sheet = document.createElement("dialog");
+    const close = document.createElement("button");
+    const big = small.cloneNode();
+    sheet.className = "sheet";
+    sheet.setAttribute("aria-label", small.alt);
+    close.type = "button";
+    close.setAttribute("aria-label", link.dataset.close);
+    sheet.append(close, big);
+    document.body.append(sheet);
+    sheet.addEventListener("click", () => sheet.close());
+    link.addEventListener("click", (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      const a = small.getBoundingClientRect();
+      sheet.showModal();
+      sheet.scrollTo(0, 0);
+      if (calm || !big.animate) return;
+      const b = big.getBoundingClientRect();
+      big.animate([
+        { transformOrigin: "0 0", transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width})` },
+        { transformOrigin: "0 0", transform: "none" },
+      ], { duration: 520, easing: "cubic-bezier(0.2, 0.7, 0.2, 1)" });
+    });
+  });
+
   if (calm) return;
+
+  /* ---------------------------------------------------------------- koraki ---
+     Na širokem zaslonu telefon stoji, na ozkem ostane drsenje s prstom (CSS). */
+
+  const wide = matchMedia("(min-width: 941px) and (min-height: 640px)");
+
+  $$(".walk").forEach((walk) => {
+    const steps = $$(".step", walk);
+    const screens = [...$(".trio", walk).children];
+    walk.classList.add("live");
+    const update = () => {
+      if (!wide.matches) return;
+      const line = innerHeight * 0.56;
+      const tops = steps.map((s) => s.getBoundingClientRect().top + 21);
+      const now = Math.max(tops.filter((y) => y <= line).length - 1, 0);
+      steps.forEach((s, i) => {
+        s.classList.toggle("now", i === now);
+        s.classList.toggle("past", tops[i] <= line);
+        if (i < 2) s.style.setProperty("--s", Math.min(Math.max((line - tops[i]) / (tops[i + 1] - tops[i]), 0), 1).toFixed(3));
+      });
+      screens.forEach((s, i) => {
+        s.classList.toggle("now", i === now);
+        s.classList.toggle("past", i <= now);
+      });
+    };
+    let queued = false;
+    const queue = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => { queued = false; update(); });
+    };
+    addEventListener("scroll", queue, { passive: true });
+    addEventListener("resize", queue);
+    update();
+  });
 
   /* ---------------------------------------------------------------- prihod ---
      Skrije se samo tisto, kar je ob nalaganju pod robom zaslona. */
@@ -115,22 +259,24 @@
     const text = $(".ftext", el) || el.firstElementChild;
     const parts = [...text.children].flatMap((c) => (c.matches(".ticks") ? [...c.children] : [c]));
     slide(text, parts, rev ? "r" : "l", 90);
-    const media = [...el.children].find((c) => c !== text);
-    if (media) slide(media, media.matches(".two-up") ? [...media.children] : [media], rev ? "l" : "r", 140, 120);
+    [...el.children].filter((c) => c !== text).forEach((media, i) =>
+      slide(media, media.matches(".two-up") ? [...media.children] : [media], rev ? "l" : "r", 140, 120 + i * 160));
   });
 
   /* celice mreže imajo podlago v barvi črt, zato se premika vsebina, ne celica */
-  $$(".steps, .cards, .platforms").forEach((el) =>
+  $$(".cards, .platforms").forEach((el) =>
     [...el.children].forEach((cell, i) => slide(cell, [...cell.children], "u", 70, i * 160)));
-
-  $$(".trio").forEach((el) => slide(el, [...el.children], "u", 150));
+  $$(".steps").forEach((el) => {
+    if (!el.closest(".walk")) [...el.children].forEach((cell, i) => slide(cell, [...cell.children], "u", 70, i * 160));
+  });
+  $$(".walk").forEach((el) => slide(el, wide.matches ? [$(".trio", el)] : [el], "r"));
   $$(".films").forEach((el) => {
     slide(el, [el.firstElementChild], "l");
     slide(el, [el.lastElementChild], "r");
   });
   $$(".split").forEach((el) => {
     slide(el.firstElementChild, [...el.firstElementChild.children], "l");
-    $$(".stack > div", el).forEach((row) => slide(row, [row], "r"));
+    $$(".stack:not(.compare) > div, .compare", el).forEach((row) => slide(row, [row], "r"));
   });
   $$(".note").forEach((el) => slide(el, [el], "l"));
   $$(".crossapp, .report").forEach((el) => slide(el, [el], "u"));
