@@ -1,6 +1,6 @@
 # Seja 23. 12. 2026 (oblak) — popravki oblike in gibanje, prvi krog
 
-**Pripravljeno za objavo** v PR 1 (veja `claude/adoring-euler-jko22d`); stran gre v živo ob združitvi v `main`.
+**Objavljeno** 23. 12. 2026 s PR 1, commit `d6a35f8` v `main`. Drugi krog: `SESJA-2026-12-23-GIBANJE-DRUGI-KROG.md`.
 
 ## Naročilo
 
@@ -41,6 +41,8 @@ za odpiranje novosti: »6 more changes«, »Še 6 novosti«, »6 weitere Neuerun
 
 Chromium: 320, 360, 390, 820, 1100, 1440 in 1920 px; vodoravnega drsenja ni, po drsenju do dna
 ne ostane skrit noben element, napak v konzoli ni, »manj gibanja« pokaže mirno stran.
+Po objavi: vse strani, CSS, skript in pisave na `mklpro21.com` so enaki kot v `main`.
+
 **V oblaku ni preverjeno:** Safari (iPhone) in Firefox — nista na voljo.
 
 `sitemap.xml`: `lastmod` 2026-12-23 za tri naslovnice in tri strani Pic Edit.
