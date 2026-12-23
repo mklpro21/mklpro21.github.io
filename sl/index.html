@@ -22,6 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#080b10">
 <link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/site.js" defer></script>
 </head>
 <body>
 
@@ -29,10 +30,13 @@
   <div class="wrap nav-inner">
     <a class="nav-logo" href="/sl/"><img src="/assets/img/logo.png" alt="Lazy Pro Trip" width="1120" height="295"></a>
     <nav class="nav-links">
-      <a class="hide-sm" href="#potek">Potek</a>
-      <a class="hide-sm" href="#funkcije">Funkcije</a>
-      <a class="hide-sm" href="/sl/pic-edit/">Pic Edit</a>
-      <a class="hide-sm" href="/podpora/#sl">Podpora</a>
+      <button class="menu-btn" type="button" aria-label="Meni" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+      <div class="menu" id="menu">
+        <a href="#potek">Potek</a>
+        <a href="#funkcije">Funkcije</a>
+        <a href="/sl/pic-edit/">Pic Edit</a>
+        <a href="/podpora/#sl">Podpora</a>
+      </div>
       <span class="lang"><a href="/">EN</a>/<a class="on" href="/sl/">SL</a>/<a href="/de/">DE</a></span>
       <a class="btn btn-sm" href="#beta">Beta</a>
     </nav>
@@ -209,7 +213,7 @@
           <li>Sledenje teče v ozadju, tudi z ugasnjenim zaslonom</li>
         </ul>
       </div>
-      <div class="device">
+      <div class="device" data-zoom="5 33.5 90 30.5">
         <div class="device-screen">
           <img src="/assets/img/shots/82-zemljevid-sl.webp" alt="Zemljevid s službeno potjo od Kopra prek Ljubljane do Celja in označenimi postanki" width="760" height="1647" loading="lazy">
         </div>
@@ -230,7 +234,7 @@
           <li>Stroški poti: gorivo, parkirnina, cestnina, obrok</li>
         </ul>
       </div>
-      <div class="device">
+      <div class="device" data-zoom="4.2 28.8 91.6 7.2">
         <div class="device-screen">
           <img src="/assets/img/shots/25-poti-sl-meseci.webp" alt="Poti, razvrščene po mesecih s skupnimi kilometri in postanki" width="760" height="1645" loading="lazy">
         </div>
@@ -251,7 +255,7 @@
           <li>Zgodovina, ki jo je mogoče pregledati in popraviti</li>
         </ul>
       </div>
-      <div class="device">
+      <div class="device" data-zoom="4.2 52.2 91.6 14.6">
         <div class="device-screen">
           <img src="/assets/img/shots/26-statistika-sl.webp" alt="Statistika: poti, kilometri, stroški in razmerje med službenimi in zasebnimi postanki" width="760" height="1645" loading="lazy">
         </div>
@@ -264,13 +268,18 @@
         <li><strong>Časi postankov sledijo avtu.</strong> Brez CarPlaya ali Bluetootha je prihod takrat, ko parkirate, odhod pa, ko odpeljete — ne, ko vstopite v stavbo ali pridete iz nje.</li>
         <li><strong>En obisk, en postanek.</strong> Prestavitev avta pri isti stranki ali kratka prekinitev lokacije postanka ne razdeli več na dva.</li>
         <li><strong>Izvoz kaže posnete kilometre.</strong> Števec ob prihodu, prevoženi kilometri in seštevki po strankah izhajajo iz posnete poti. Kjer posnetka ni, poročilo pokaže »-«.</li>
-        <li><strong>Vsaka pot obdrži umeritev svojega avta,</strong> tudi če se med potjo poveže drug avto.</li>
-        <li><strong>Kilometri čez vrzeli GPS.</strong> Če telefon med dolgim postankom izklopi satelitsko določanje položaja in se signal vrne šele, ko ste že odpeljali, aplikacija ob koncu poti zdaj prišteje cestno razdaljo čez vrzel — ne krajše ravne črte. <a href="/zasebnost/#sl">Kaj se pošlje</a></li>
-        <li><strong>Dolg postanek ne konča več poti.</strong> V avtu brez povezave Bluetooth ostane pot med dolgim postankom odprta vsaj 6 ur in do časa samodejnega zaključka (privzeto polnoč), zato je vožnja nazaj del iste poti.</li>
-        <li><strong>Beleži naprej, ko Android zapre aplikacijo.</strong> Če Android med postankom aplikacijo v ozadju zapre, sledenje teče naprej, ne da bi jo morali znova odpreti.</li>
-        <li><strong>Čistejši začetki in postanki.</strong> Tavanje GPS v prvih minutah poti in okrog postankov se izloči natančneje. Nova vozila začnejo brez popravka razdalje, dokler jih ne umerite po števcu.</li>
-        <li><strong>Prenovljena Android Auto in widget.</strong> Android Auto pokaže registrsko tablico in ime vozila z velikimi črkami, pod njima števec; widget na domačem zaslonu ima skupni števec v svoji vrstici, gumb na sredini, spodaj postanke in Bluetooth.</li>
       </ul>
+      <details class="more">
+        <summary>Še 6 novosti</summary>
+        <ul class="ticks">
+          <li><strong>Vsaka pot obdrži umeritev svojega avta,</strong> tudi če se med potjo poveže drug avto.</li>
+          <li><strong>Kilometri čez vrzeli GPS.</strong> Če telefon med dolgim postankom izklopi satelitsko določanje položaja in se signal vrne šele, ko ste že odpeljali, aplikacija ob koncu poti zdaj prišteje cestno razdaljo čez vrzel — ne krajše ravne črte. <a href="/zasebnost/#sl">Kaj se pošlje</a></li>
+          <li><strong>Dolg postanek ne konča več poti.</strong> V avtu brez povezave Bluetooth ostane pot med dolgim postankom odprta vsaj 6 ur in do časa samodejnega zaključka (privzeto polnoč), zato je vožnja nazaj del iste poti.</li>
+          <li><strong>Beleži naprej, ko Android zapre aplikacijo.</strong> Če Android med postankom aplikacijo v ozadju zapre, sledenje teče naprej, ne da bi jo morali znova odpreti.</li>
+          <li><strong>Čistejši začetki in postanki.</strong> Tavanje GPS v prvih minutah poti in okrog postankov se izloči natančneje. Nova vozila začnejo brez popravka razdalje, dokler jih ne umerite po števcu.</li>
+          <li><strong>Prenovljena Android Auto in widget.</strong> Android Auto pokaže registrsko tablico in ime vozila z velikimi črkami, pod njima števec; widget na domačem zaslonu ima skupni števec v svoji vrstici, gumb na sredini, spodaj postanke in Bluetooth.</li>
+        </ul>
+      </details>
     </div>
   </div>
 </section>
@@ -378,7 +387,7 @@
       <p>Zato gre ven v obliki, ki jo tam pričakujejo — in po urniku, ki ga nastavite enkrat.</p>
     </div>
 
-    <div class="feature" style="padding-top:0">
+    <div class="feature">
       <div class="ftext">
         <ul class="ticks" style="margin-top:0">
           <li><strong>CSV in PDF</strong>, službene in zasebne poti ločeno, po vozilih</li>
@@ -392,14 +401,14 @@
           <span class="tag" style="margin:10px 0 0">km, zapisanih brez enega samega vnosa</span>
         </p>
       </div>
-      <div class="device">
+      <div class="device" data-zoom="3.4 37.2 93.2 8">
         <div class="device-screen">
           <img src="/assets/img/shots/18-samodejni-izvoz.webp" alt="Nastavitve samodejnega izvoza: tedensko, ob 07.05, v obliki Excel in PDF" width="760" height="1645" loading="lazy">
         </div>
       </div>
     </div>
 
-    <div style="margin-top:24px">
+    <div class="report" style="margin-top:24px">
       <span class="tag">Vzorec poročila — prva stran</span>
       <div class="wide">
         <img src="/assets/img/shots/28-vzorec-porocila.webp" alt="Prva stran izvoženega poročila s podatki podjetja, vozilom in pregledom poti" width="760" height="984" loading="lazy">
@@ -420,7 +429,7 @@
       <p>Dve nastavitvi, ki ju izberete enkrat in potem nanju ne mislite več.</p>
     </div>
 
-    <div class="feature" style="padding-top:0">
+    <div class="feature">
       <div class="ftext">
         <h3>Sedem jezikov</h3>
         <p>

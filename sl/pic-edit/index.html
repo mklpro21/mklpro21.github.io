@@ -22,6 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#080b10">
 <link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/site.js" defer></script>
 </head>
 <body>
 
@@ -29,9 +30,12 @@
   <div class="wrap nav-inner">
     <a class="nav-logo" href="/sl/"><img src="/assets/img/logo.png" alt="Lazy Pro Trip"></a>
     <nav class="nav-links">
-      <a class="hide-sm" href="/sl/">Lazy Pro Trip</a>
-      <a class="hide-sm" href="#orodja">Orodja</a>
-      <a class="hide-sm" href="/podpora/#sl">Podpora</a>
+      <button class="menu-btn" type="button" aria-label="Meni" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+      <div class="menu" id="menu">
+        <a href="/sl/">Lazy Pro Trip</a>
+        <a href="#orodja">Orodja</a>
+        <a href="/podpora/#sl">Podpora</a>
+      </div>
       <span class="lang"><a href="/pic-edit/">EN</a>/<a class="on" href="/sl/pic-edit/">SL</a>/<a href="/de/pic-edit/">DE</a></span>
       <a class="btn btn-sm" href="#beta">Beta</a>
     </nav>

@@ -23,7 +23,8 @@ zasebnost/            pravilnik o zasebnosti (EN, SL, DE na eni strani)
 google<oznaka>.html   potrditev lastništva v Google Search Console — NE briši, sicer lastnost izgubi potrditev
 llms.txt              povzetek strani za jezikovne modele (llmstxt.org), angleško — posodobi ob spremembi dejstev
 assets/css/site.css   celotno oblikovanje, ena datoteka
-assets/fonts/         Jura in Geist Mono (SIL OFL) — gostujeta lokalno
+assets/js/site.js     meni na telefonu in gibanje, brez knjižnic — glej »Gibanje«
+assets/fonts/         Jura in Geist Mono (SIL OFL), WOFF2 — gostujeta lokalno
 assets/img/shots/     posnetki zaslona, WebP
 assets/video/         promo filmi 9:16 (720 × 1280, EN govor) s posterji: lpt-* na naslovnicah, lpt-pic-* na pic-edit/
 assets/img/mklpro21-* znak »M« in napis MKLpro21 — podpis avtorja v nogi vseh strani
@@ -207,6 +208,25 @@ ozadju naslovnice je ista kot na listu `design/list-01-odometricna-tisina.png`.
 Barve in tipografija so v vrhu `assets/css/site.css` kot spremenljivke. Modra
 `#2D9CFF` je vzeta iz ikone in besednega znaka — uporablja se **samo tam, kjer
 nekaj pomeni**, ne kot okras.
+
+### Gibanje
+
+Vse je v `assets/js/site.js` in v zadnjem razdelku `site.css`. Vsaka animacija se sproži
+enkrat, ena večja gesta na odsek. Vsebina je vedno v HTML: brez skripta ali ob sistemski
+nastavitvi »manj gibanja« je stran cela in mirna. Podpora in zasebnost uporabljata le meni.
+
+| kaj | kje |
+| --- | --- |
+| pot v uvodu se izrisuje, telefon se rahlo približa | `.hero-trace`, `.hero .device-lg` |
+| besedilo z ene strani, posnetek z druge, alineje zaporedoma | samodejno za `.feature`, `.steps`, `.trio`, `.split`, `.note` … |
+| zoom: izrez posnetka zraste iz telefona | `data-zoom="x y širina višina"` na `.device`, v **odstotkih posnetka** |
+| števec se zavrti do vrednosti | `.odo` |
+
+⚠️ **Ob zamenjavi posnetka z `data-zoom` preveri tudi izrez** — številke veljajo za točno
+tisto sliko. Če se posnetek zamenja in izreza ni več smiselnega, atribut odstrani.
+
+Vzorec poročila (`28-vzorec-porocila.webp`) je širok 760 px, zato je prikaz omejen na 760 px
+(`.report`). Ko bo na voljo izvoz v širini vsaj 1500 px, se omejitev lahko sprosti.
 
 ## Objava na GitHub Pages
 

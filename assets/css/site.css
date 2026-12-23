@@ -7,19 +7,19 @@
 
 @font-face {
   font-family: "Jura";
-  src: url("/assets/fonts/Jura-Light.ttf") format("truetype");
+  src: url("/assets/fonts/Jura-Light.woff2") format("woff2");
   font-weight: 300;
   font-display: swap;
 }
 @font-face {
   font-family: "Jura";
-  src: url("/assets/fonts/Jura-Medium.ttf") format("truetype");
+  src: url("/assets/fonts/Jura-Medium.woff2") format("woff2");
   font-weight: 500;
   font-display: swap;
 }
 @font-face {
   font-family: "GeistMono";
-  src: url("/assets/fonts/GeistMono-Regular.ttf") format("truetype");
+  src: url("/assets/fonts/GeistMono-Regular.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
@@ -33,7 +33,7 @@
   --line-2: #26303f;
   --text: #dfe9f6;
   --muted: #8394a8;
-  --dim: #4f5d70;
+  --dim: #74869b; /* drobne oznake; kontrast na --bg 5,3 : 1 (najmanj 4,5) */
   --blue: #2d9cff;
   --blue-pale: #96c8ff;
 
@@ -93,8 +93,9 @@ a:hover { text-decoration: underline; }
 }
 .nav-inner { display: flex; align-items: center; gap: 30px; height: 72px; }
 .nav-logo { flex-shrink: 0; }
-/* width:auto je nujen — atribut width v HTML sicer razpotegne znak v flexu */
-.nav-logo img { height: 24px; width: auto; max-width: none; }
+/* width:auto je nujen — atribut width v HTML sicer razpotegne znak v flexu.
+   Negativna robova izničita prosojni rob datoteke, da znak stoji v liniji besedila. */
+.nav-logo img { height: 32px; width: auto; max-width: none; margin: 0 -24px 0 -5px; }
 .nav-logo:hover { text-decoration: none; }
 
 .nav-links {
@@ -110,8 +111,12 @@ a:hover { text-decoration: underline; }
 .nav-links a { color: var(--muted); }
 .nav-links a:hover { color: var(--text); text-decoration: none; }
 
-.lang { display: flex; align-items: center; gap: 8px; color: var(--dim); }
-.lang a { color: var(--dim); }
+/* na širokem zaslonu so povezave v vrsti, na ozkem v meniju pod glavo */
+.menu { display: contents; }
+.menu-btn { display: none; }
+
+.lang { display: flex; align-items: center; gap: 2px; color: var(--dim); }
+.lang a { padding: 12px 5px; color: var(--dim); }
 .lang a.on { color: var(--blue-pale); }
 
 /* ---------------------------------------------------------------- gumbi --- */
@@ -151,13 +156,13 @@ a:hover { text-decoration: underline; }
   position: absolute;
   top: -260px;
   left: 50%;
-  transform: translateX(-8%);
+  transform: translateX(-5%);
   width: min(900px, 70vw);
   height: 1360px;
-  opacity: 0.34;
+  opacity: 0.6;
   pointer-events: none;
-  mask-image: radial-gradient(ellipse 62% 52% at 62% 42%, #000 38%, transparent 76%);
-  -webkit-mask-image: radial-gradient(ellipse 62% 52% at 62% 42%, #000 38%, transparent 76%);
+  mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.4), #000 32%);
+  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.4), #000 32%);
 }
 
 .hero-grid {
@@ -198,7 +203,8 @@ h1 em { font-style: normal; color: var(--blue-pale); }
 
 /* ---------------------------------------------------------------- odseki --- */
 
-.section { padding: 110px 0; border-top: 1px solid var(--line); }
+/* clip in ne hidden: prihod s strani ne razširi strani, position: sticky pa deluje naprej */
+.section { padding: 110px 0; border-top: 1px solid var(--line); overflow-x: clip; }
 .section-tight { padding: 84px 0; }
 
 h2 {
@@ -242,7 +248,8 @@ h3 {
   padding: 96px 0;
   border-top: 1px solid var(--line);
 }
-.feature:first-of-type { border-top: none; padding-top: 0; }
+/* prvi v odseku: brez črte, sicer se ta dotakne vrha telefona */
+.section-head + .feature, .feature:first-child { border-top: none; padding-top: 0; }
 .feature.rev .ftext { order: 2; }
 .ftext p { color: var(--muted); font-size: 17.5px; margin: 0; }
 
@@ -264,6 +271,26 @@ h3 {
   background: var(--blue);
 }
 .ticks strong { color: var(--text); font-weight: 600; }
+
+/* starejše novosti: ostanejo v strani, odprejo se na klik */
+.more { margin-top: 22px; }
+.more summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+  list-style: none;
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blue-pale);
+}
+.more summary::-webkit-details-marker { display: none; }
+.more summary::before { content: "+"; color: var(--blue); font-size: 16px; line-height: 1; }
+.more[open] summary::before { content: "–"; }
+.more .ticks { margin-top: 14px; }
 
 /* ---------------------------------------------------------------- naprava ---
    Okvir je tanek: posnetek je že cel zaslon, zato ga ne posnemamo še enkrat. */
@@ -308,6 +335,8 @@ h3 {
   background: var(--bg-2);
 }
 .wide img { width: 100%; height: auto; }
+/* vzorec poročila je širok 760 px; širši prikaz bi ga raztegnil in zmehčal */
+.report { max-width: 760px; }
 
 /* ---------------------------------------------------------------- mreže --- */
 
@@ -326,6 +355,10 @@ h3 {
 /* ena naprava ob dveh širokih posnetkih */
 .split { display: grid; grid-template-columns: 300px 1fr; gap: 64px; align-items: start; }
 .stack { display: grid; gap: 44px; }
+/* telefon ostane na mestu, medtem ko zasloni drsijo mimo */
+@media (min-width: 941px) {
+  .split > :first-child { position: sticky; top: min(104px, calc(100vh - 720px)); }
+}
 .caption-l { max-width: none; text-align: left; margin-left: 0; }
 
 /* pas s kljukicami — odmev spodnjega merila z lista */
@@ -492,15 +525,79 @@ h3 {
 @media (max-width: 940px) {
   .hero-grid, .feature { grid-template-columns: 1fr; gap: 54px; }
   .feature.rev .ftext { order: 0; }
-  .steps, .cards, .cards.two, .trio, .split, .platforms { grid-template-columns: 1fr; }
-  .trio, .split { gap: 54px; }
+  .steps, .cards, .cards.two, .split, .platforms { grid-template-columns: 1fr; }
+  .split { gap: 54px; }
+
+  /* trije telefoni: drsenje s prstom namesto treh zaslonov višine */
+  .trio {
+    display: flex;
+    gap: 22px;
+    margin-inline: calc(-1 * var(--gutter));
+    padding: 0 var(--gutter) 30px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+  .trio::-webkit-scrollbar { display: none; }
+  .trio > div { flex: 0 0 min(262px, 70vw); scroll-snap-align: center; }
   .crossapp { grid-template-columns: 1fr; justify-items: center; text-align: center; }
-  .hero-trace { display: none; }
-  .nav-links a.hide-sm { display: none; }
+  /* na ozkem zaslonu je pot vezana na telefon (od spodaj), ne na dolžino besedila nad njim */
+  .hero { --trace: min(135vw, 560px); }
+  .hero-trace {
+    top: auto;
+    bottom: 40px;
+    width: var(--trace);
+    height: calc(var(--trace) * 1.4);
+    max-width: none;
+    transform: translateX(-52%);
+    opacity: 0.85;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+  .hero .device-lg { max-width: 290px; }
+
+  .nav-inner { gap: 12px; }
+  .nav-links { gap: 10px; }
+  .nav-links > .btn-sm { padding: 10px 12px; }
+  .menu-btn {
+    order: 9;
+    display: grid;
+    place-content: center;
+    gap: 7px;
+    width: 44px;
+    height: 44px;
+    margin-right: -11px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .menu-btn i { display: block; width: 22px; height: 1px; background: var(--text); transition: transform 0.25s ease; }
+  .menu-btn[aria-expanded="true"] i:first-child { transform: translateY(4px) rotate(45deg); }
+  .menu-btn[aria-expanded="true"] i:last-child { transform: translateY(-4px) rotate(-45deg); }
+  .menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    padding: 10px var(--gutter) 20px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .menu.open { display: block; }
+  .menu a { display: block; padding: 16px 0; font-size: 13px; color: var(--text); }
+  .menu a + a { border-top: 1px solid var(--line); }
+}
+
+@media (max-width: 349px) {
+  .nav-links > .btn-sm { display: none; }
 }
 
 @media (max-width: 560px) {
   :root { --gutter: 22px; }
+  .nav-logo img { height: 28px; margin: 0 -20px 0 -4px; }
   body { font-size: 16px; }
   .hero { padding: 76px 0 88px; }
   .section { padding: 76px 0; }
@@ -508,4 +605,88 @@ h3 {
   .step, .card { padding: 32px 26px 34px; }
   .note, .crossapp { padding: 28px 24px; }
   .footer-links { margin-left: 0; gap: 18px; }
+}
+
+/* ---------------------------------------------------------------- gibanje ---
+   Vse sproži assets/js/site.js. Brez skripta ali ob vključenem »manj gibanja« je
+   stran mirna in cela: nič od spodnjega ne skrije vsebine samo po sebi. */
+
+/* pot v uvodu: --z približa telefon, dolžino črte računa skript */
+.hero .device-lg { transform: scale(var(--z, 1)); }
+.hero-trace .tip { fill: #e8f1ff; }
+.hero-trace .tip-halo { fill: var(--blue); opacity: 0.35; }
+.hero-trace circle.node { transition: fill 0.5s ease, stroke-opacity 0.5s ease; }
+.hero-trace circle.node.on { fill: var(--blue); stroke-opacity: 1; }
+
+/* prihod s strani */
+[data-r] {
+  opacity: 0;
+  transform: translate3d(var(--rx, 0), var(--ry, 0), 0);
+  transition: opacity 0.7s ease var(--d, 0ms), transform 0.95s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms);
+}
+[data-r="l"] { --rx: -64px; }
+[data-r="r"] { --rx: 64px; }
+[data-r="u"] { --ry: 40px; }
+[data-r].in { opacity: 1; transform: none; }
+@media (max-width: 940px) {
+  [data-r="l"] { --rx: -28px; }
+  [data-r="r"] { --rx: 28px; }
+}
+
+/* zoom: izrez posnetka (data-zoom="x y š v" v odstotkih) zraste iz telefona */
+.device-screen { position: relative; }
+.device-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 11, 16, 0.34);
+  opacity: 0;
+  transition: opacity 0.8s ease 0.35s;
+  pointer-events: none;
+}
+.device.zoomed .device-screen::after { opacity: 1; }
+.loupe {
+  position: absolute;
+  z-index: 3;
+  overflow: hidden;
+  border-radius: 12px;
+  outline: 1px solid rgba(45, 156, 255, 0.6);
+  box-shadow: 0 34px 60px -18px rgba(0, 0, 0, 0.95);
+  opacity: 0;
+  transform: translateX(var(--back, 0)) scale(var(--from, 1));
+  transition: opacity 0.25s ease 0.35s, transform 1s cubic-bezier(0.2, 0.75, 0.2, 1) 0.35s;
+  pointer-events: none;
+}
+.loupe img { position: absolute; max-width: none; }
+.device.zoomed .loupe { opacity: 1; transform: none; }
+
+/* števec, ki se zavrti do vrednosti */
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.odo-digit {
+  position: relative;
+  display: inline-block;
+  clip-path: inset(0 -0.2em);
+}
+.odo-digit > b { font-weight: inherit; visibility: hidden; }
+.odo-digit > span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: transform var(--t) cubic-bezier(0.16, 0.7, 0.15, 1);
+}
+.odo-digit > span > i { display: block; height: 1em; font-style: normal; }
+
+@media print {
+  [data-r] { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
 }
