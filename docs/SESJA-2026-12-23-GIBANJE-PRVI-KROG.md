@@ -1,6 +1,6 @@
 # Seja 23. 12. 2026 (oblak) — popravki oblike in gibanje, prvi krog
 
-**Osnutek** na veji `claude/adoring-euler-jko22d`; na živi strani še ni ničesar.
+**Pripravljeno za objavo** v PR 1 (veja `claude/adoring-euler-jko22d`); stran gre v živo ob združitvi v `main`.
 
 ## Naročilo
 
@@ -41,11 +41,13 @@ za odpiranje novosti: »6 more changes«, »Še 6 novosti«, »6 weitere Neuerun
 
 Chromium: 320, 360, 390, 820, 1100, 1440 in 1920 px; vodoravnega drsenja ni, po drsenju do dna
 ne ostane skrit noben element, napak v konzoli ni, »manj gibanja« pokaže mirno stran.
-**Ni preverjeno:** Safari (iPhone) in Firefox — v oblaku nista na voljo.
+**V oblaku ni preverjeno:** Safari (iPhone) in Firefox — nista na voljo.
+
+`sitemap.xml`: `lastmod` 2026-12-23 za tri naslovnice in tri strani Pic Edit.
 
 ## Odprto
 
 - Drugi krog: koraki 1–2–3 s pripetim telefonom, prelivanje ozadij, drsnik Pred / Po na Pic
   Edit (fotografiji `76` in `77` je treba prej poravnati), poročilo čez cel zaslon.
 - Vzorec poročila v širini vsaj 1500 px.
-- Ob objavi: `lastmod` v `sitemap.xml`.
+- Po objavi: IndexNow (glej README, »Indeksiranje«).
